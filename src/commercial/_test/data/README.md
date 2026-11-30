@@ -31,7 +31,7 @@ files, with these changes, because of what `arras` reads:
   `charger_active` at precommit.
 
 `WA-Yakima_Air_Terminal.tmy3` is a copy, unchanged, of the file in
-`arras-climate` and in `arras`'s `src/generators/_test/data/` (there from
+`arras-climate`, `arras-residential`, and `arras-generators` (there from
 `arras-energy/gridlabd-weather`, `US/WA-Yakima_Air_Terminal.tmy3`, the
 file that `#weather get` downloads; 1.7 MB); update the copies together
 (decision 1.7). The

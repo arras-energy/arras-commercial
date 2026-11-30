@@ -189,10 +189,6 @@ differences from gridlabd's references (1.6).
 
 ## Known issues to handle
 
-- Until arras-energy/arras#99 is merged, `arras` `main` also has a
-  `commercial` package and entry point; an environment with both
-  installed imports whichever comes first on the path. This repository's
-  CI, which installs `arras` from `main`, is not meaningful until then.
 - The package imports private `arras` modules (1.1) and
   `powerflow._common.isa()` (1.2); `arras` and `arras-powerflow` check a
   change to them against this repository's tests by hand before merging
@@ -215,8 +211,8 @@ differences from gridlabd's references (1.6).
   convergence check (#7), `ceus` sensitivities (#8), and `parking` phases
   (#9).
 - The Yakima TMY3 file is a copy of the one in `arras-climate`,
-  `arras-residential`, and `arras`'s `src/generators/_test/data/` (1.7);
-  update the copies together.
+  `arras-residential`, and `arras-generators` (1.7); update the copies
+  together.
 
 ## Open questions
 
