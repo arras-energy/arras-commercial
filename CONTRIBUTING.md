@@ -71,9 +71,10 @@ taking it.
        . .venv/bin/activate
        pip install --upgrade pip
        pip install -e . pytest pytest-cov    # installs arras from its main
-       # the ported autotests load the assert, climate, and tape modules
+       # the ported autotests load the assert, climate, powerflow, and tape modules
        pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
            "arras-climate @ git+https://github.com/arras-energy/arras-climate" \
+           "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
            "arras-tape @ git+https://github.com/arras-energy/arras-tape"
 
 3. Make your changes. Follow the conventions in [CLAUDE.md](CLAUDE.md) and
