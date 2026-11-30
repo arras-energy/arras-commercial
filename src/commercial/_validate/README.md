@@ -11,7 +11,7 @@ are checked against gridlabd's published properties by
 `../_test/test_commercial_module.py`.
 
 Run it from the repository root, with the package, `arras-assert`,
-`arras-climate`, and `arras-tape` installed:
+`arras-climate`, `arras-powerflow`, and `arras-tape` installed:
 
 	python3 src/commercial/_validate/validate_reference.py [CASE ...]
 

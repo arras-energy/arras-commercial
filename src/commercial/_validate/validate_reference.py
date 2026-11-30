@@ -14,7 +14,7 @@ Two references (decision 1.6), both from gridlabd (master 076e78a):
    asserts against), within the autotest's `within .0001` (degF).
 
 Run it from the repository root, with the package, `arras-assert`,
-`arras-climate`, and `arras-tape` installed:
+`arras-climate`, `arras-powerflow`, and `arras-tape` installed:
 
     python3 src/commercial/_validate/validate_reference.py [CASE ...]
 

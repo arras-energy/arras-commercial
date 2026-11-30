@@ -36,8 +36,10 @@ loads posted to the parent meters and loads, and error and warning lines.
 Depends on `arras` (`arras-energy/arras`): the public modules
 `arras.model`, `module`, `oclass`, `runner`, `folders`, `exceptions`,
 `exitcodes`, two private ones kept for the module packages:
-`arras._core` (local time) and `arras._values` (property value helpers),
-and `powerflow._common.isa()` for objects of `powerflow` classes.
+`arras._core` (local time) and `arras._values` (property value helpers).
+For objects of `powerflow` classes it uses `powerflow._common.isa()` from
+`arras-powerflow` (`arras-energy/arras-powerflow`), which `arras`
+installs for the models that load `powerflow`.
 
 ## Core conventions
 
@@ -58,7 +60,8 @@ and `powerflow._common.isa()` for objects of `powerflow` classes.
 - Errors raise `CommercialError` (an `arras.exceptions.ArrasException`);
   gridlabd's error messages are reproduced word for word.
 - `ceus` and `parking` write their `powerflow` parents' load properties
-  (14.7, 14.8); keep the property names, or change `arras` with them.
+  (14.7, 14.8); keep the property names, or change `arras-powerflow`
+  with them.
 
 ## Build, test, docs
 
@@ -67,6 +70,7 @@ python3.12 -m venv .venv && . .venv/bin/activate
 pip install --upgrade pip && pip install -e . pytest pytest-cov
 pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
     "arras-climate @ git+https://github.com/arras-energy/arras-climate" \
+    "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
     "arras-tape @ git+https://github.com/arras-energy/arras-tape"
 pytest --cov
 python3 src/commercial/_validate/validate_reference.py
@@ -96,8 +100,9 @@ changes without a push here.
 - `ceus` and `parking` follow gridlabd's documentation where its code
   disagrees (14.6, 14.8); the parking validation therefore uses the
   threshold gridlabd's comparison amounts to (53.8196 W/m^2).
-- A swing meter measures 0 for its own loads (arras-energy/arras#74), so
-  the parking meter's gridlabd output is not compared.
+- A swing meter measures 0 for its own loads
+  (arras-energy/arras-powerflow#3), so the parking meter's gridlabd output
+  is not compared.
 - The ported autotests are changed for `arras` (IANA zones, `starttime`,
   `#set stoptime` in the clock block, players for schedules, the swing
   parking meter, month-long CEUS runs); the list is in
@@ -119,5 +124,7 @@ changes without a push here.
   and, if values move, the validation results in `_validate/README.md`.
 - Update `MANIFEST.md` when adding, moving, or deleting files.
 - A change that needs a change in `arras` (the value helpers,
-  `arras._core`, `powerflow`'s load properties or `isa()`) goes to `arras`
-  first; this repository's CI uses `arras` `main`.
+  `arras._core`) goes to `arras` first, and one that needs a change in
+  `powerflow` (its load properties or `isa()`) goes to `arras-powerflow`
+  first; this repository's CI uses `arras` `main` and `arras-powerflow`
+  `main`.
