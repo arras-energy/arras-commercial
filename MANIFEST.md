@@ -52,7 +52,7 @@ adds, moves, or deletes a file.
 | `src/commercial/_test/data/make_players.py` | writes the players that replace GLM schedules | run by hand |
 | `src/commercial/_test/data/FCZ01_*.csv` | CEUS loadshape files (forecasting climate zone 1, 13 building types) | gridlabd's; 110 kB each; don't read, use `head` |
 | `src/commercial/_test/data/test_parking_*reference.csv` | gridlabd's `test_parking` outputs for 2020, hourly | gridlabd-written; 350 to 390 kB; don't read, use `head`; compared by the autotest test and the validation |
-| `src/commercial/_test/data/WA-Yakima_Air_Terminal.tmy3` | Yakima TMY3 weather | copy of the `arras-climate` and `arras` file; 1.7 MB; don't read, use `head` |
+| `src/commercial/_test/data/WA-Yakima_Air_Terminal.tmy3` | Yakima TMY3 weather | copy of the `arras-climate`, `arras-residential`, and `arras-generators` file; 1.7 MB; don't read, use `head` |
 | `src/commercial/_validate/README.md` | validation: inputs, procedure, results | |
 | `src/commercial/_validate/validate_reference.py` | error metrics against gridlabd's parking output and office mass temperature | run by hand and by `_test/test_validate_reference.py` |
 

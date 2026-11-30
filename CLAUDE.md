@@ -109,8 +109,8 @@ changes without a push here.
   `src/commercial/_test/data/README.md`. `_opt` autotests are run without
   a check, except the economizer test (14.10).
 - `src/commercial/_test/data/WA-Yakima_Air_Terminal.tmy3` is a copy of
-  the file in `arras-climate`, `arras-residential`, and `arras`'s
-  `src/generators/_test/data/`; update the copies together.
+  the file in `arras-climate`, `arras-residential`, and
+  `arras-generators`; update the copies together.
 
 ## Working rules
 

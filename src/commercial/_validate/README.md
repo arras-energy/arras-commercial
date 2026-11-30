@@ -80,7 +80,7 @@ rounding of the player's values (up to 5e-5) accounts for in part.
 - The parking meter's gridlabd output
   (`../_test/data/test_parking_meter_reference.csv`) is not compared: the
   meter is the swing bus, and a swing meter measures 0 for its children's
-  loads in `arras` (arras-energy/arras#74).
+  loads in `powerflow` (arras-energy/arras-powerflow#3).
 - The office reference is 16 values over 15 seconds of one heating
   autotest; the other office autotests are `_opt` tests whose asserted
   values gridlabd's own code does not give (14.10), so they are not used
