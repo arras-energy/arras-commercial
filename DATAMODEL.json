@@ -1,0 +1,1210 @@
+{
+  "module": "commercial",
+  "generator": ".github/datamodel.py",
+  "globals": {
+    "commercial::message_flags": {
+      "type": "set",
+      "unit": null,
+      "keywords": {
+        "QUIET": 65536,
+        "WARNING": 131072,
+        "DEBUG": 262144,
+        "VERBOSE": 524288
+      },
+      "access": "PUBLIC",
+      "default": "",
+      "description": "module message control flags"
+    },
+    "commercial::warn_control": {
+      "type": "bool",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "TRUE",
+      "description": null
+    },
+    "commercial::warn_low_temp": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+50",
+      "description": null
+    },
+    "commercial::warn_high_temp": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+90",
+      "description": null
+    },
+    "commercial::default_nominal_voltage_A": {
+      "type": "char256",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+240+0d",
+      "description": null
+    },
+    "commercial::default_nominal_voltage_B": {
+      "type": "char256",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+240-120d",
+      "description": null
+    },
+    "commercial::default_nominal_voltage_C": {
+      "type": "char256",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+240+120d",
+      "description": null
+    },
+    "commercial::default_nominal_voltage": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+240",
+      "description": null
+    },
+    "commercial::default_weekday_code": {
+      "type": "char32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "WEEKDAY",
+      "description": null
+    },
+    "commercial::default_saturday_code": {
+      "type": "char32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "SATURDAY",
+      "description": null
+    },
+    "commercial::default_sunday_code": {
+      "type": "char32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "SUNDAY",
+      "description": null
+    },
+    "commercial::default_holiday_code": {
+      "type": "char32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "HOLIDAY",
+      "description": null
+    },
+    "commercial::default_month_heading": {
+      "type": "char32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "Month",
+      "description": null
+    },
+    "commercial::default_daytype_heading": {
+      "type": "char32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "Daytype",
+      "description": null
+    },
+    "commercial::default_hour_heading": {
+      "type": "char32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "Hour",
+      "description": null
+    },
+    "commercial::default_temperature_heating_balance": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+55",
+      "description": null
+    },
+    "commercial::default_temperature_cooling_balance": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+70",
+      "description": null
+    },
+    "commercial::default_temperature_heating_base": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+55",
+      "description": null
+    },
+    "commercial::default_temperature_cooling_base": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+70",
+      "description": null
+    },
+    "commercial::default_temperature_heating_design": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": null
+    },
+    "commercial::default_temperature_cooling_design": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+100",
+      "description": null
+    },
+    "commercial::default_solargain_base": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": null
+    },
+    "commercial::default_price_base": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": null
+    },
+    "commercial::default_occupancy_base": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+1",
+      "description": null
+    },
+    "commercial::temperature_variable_name": {
+      "type": "char1024",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "temperature",
+      "description": null
+    },
+    "commercial::solargain_variable_name": {
+      "type": "char1024",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "solar_direct",
+      "description": null
+    },
+    "commercial::price_variable_name": {
+      "type": "char1024",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "energy_price",
+      "description": null
+    },
+    "commercial::occupancy_variable_name": {
+      "type": "char1024",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "occupancy_fraction",
+      "description": null
+    },
+    "commercial::nightlight_threshold": {
+      "type": "double",
+      "unit": "W/m^2",
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0 W/m^2",
+      "description": null
+    }
+  },
+  "classes": {
+    "office": {
+      "parent": null,
+      "python": "commercial.office.Office",
+      "summary": "a single-zone office building with HVAC, lights, and plugs",
+      "passconfig": [
+        "PRETOPDOWN",
+        "BOTTOMUP",
+        "AUTOLOCK"
+      ],
+      "trl": 6,
+      "events": {
+        "init": "python:commercial.init",
+        "presync": "python:commercial.presync",
+        "sync": "python:commercial.sync"
+      },
+      "properties": {
+        "floor_area": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "floor_height": {
+          "type": "double",
+          "unit": "ft",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "exterior_ua": {
+          "type": "double",
+          "unit": "Btu/degF/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "interior_ua": {
+          "type": "double",
+          "unit": "Btu/degF/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "interior_mass": {
+          "type": "double",
+          "unit": "Btu/degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.north": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.northeast": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.east": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.southeast": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.south": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.southwest": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.west": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.northwest": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.horizontal": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "glazing.coefficient": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "occupancy": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "occupants": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "schedule": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "air_temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "59",
+          "description": null
+        },
+        "mass_temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "59",
+          "description": null
+        },
+        "temperature_change": {
+          "type": "double",
+          "unit": "degF/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "outdoor_temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "Qh": {
+          "type": "double",
+          "unit": "Btu/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "Qs": {
+          "type": "double",
+          "unit": "Btu/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "Qi": {
+          "type": "double",
+          "unit": "Btu/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "Qz": {
+          "type": "double",
+          "unit": "Btu/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac_mode": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "OFF": 0,
+            "VENT": 5,
+            "ECON": 4,
+            "COOL": 3,
+            "AUX": 2,
+            "HEAT": 1
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "hvac.cooling.balance_temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.cooling.capacity": {
+          "type": "double",
+          "unit": "Btu/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.cooling.capacity_perF": {
+          "type": "double",
+          "unit": "Btu/degF/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.cooling.design_temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.cooling.efficiency": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.cooling.cop": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.heating.balance_temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.heating.capacity": {
+          "type": "double",
+          "unit": "Btu/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.heating.capacity_perF": {
+          "type": "double",
+          "unit": "Btu/degF/h",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.heating.design_temperature": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.heating.efficiency": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "hvac.heating.cop": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "lights.capacity": {
+          "type": "double",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "lights.fraction": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "plugs.capacity": {
+          "type": "double",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "plugs.fraction": {
+          "type": "double",
+          "unit": "pu",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "demand": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "total_load": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "energy": {
+          "type": "complex",
+          "unit": "kWh",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "power_factor": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "power": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "current": {
+          "type": "complex",
+          "unit": "A",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "admittance": {
+          "type": "complex",
+          "unit": "1/Ohm",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "hvac.demand": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "hvac.load": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "hvac.energy": {
+          "type": "complex",
+          "unit": "kWh",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "hvac.power_factor": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1",
+          "description": null
+        },
+        "lights.demand": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "lights.load": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "lights.energy": {
+          "type": "complex",
+          "unit": "kWh",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "lights.power_factor": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1",
+          "description": null
+        },
+        "lights.heatgain_fraction": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "lights.heatgain": {
+          "type": "double",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "plugs.demand": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "plugs.load": {
+          "type": "complex",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "plugs.energy": {
+          "type": "complex",
+          "unit": "kWh",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0+0i",
+          "description": null
+        },
+        "plugs.power_factor": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1",
+          "description": null
+        },
+        "plugs.heatgain_fraction": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "plugs.heatgain": {
+          "type": "double",
+          "unit": "kW",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        },
+        "cooling_setpoint": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "75",
+          "description": null
+        },
+        "heating_setpoint": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "70",
+          "description": null
+        },
+        "thermostat_deadband": {
+          "type": "double",
+          "unit": "degF",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1",
+          "description": null
+        },
+        "control.ventilation_fraction": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1",
+          "description": null
+        },
+        "control.lighting_fraction": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.5",
+          "description": null
+        },
+        "ACH": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        }
+      }
+    },
+    "multizone": {
+      "parent": null,
+      "python": "commercial.multizone.Multizone",
+      "summary": "heat transfer between two office zones",
+      "passconfig": [
+        "BOTTOMUP"
+      ],
+      "trl": 5,
+      "events": {
+        "init": "python:commercial.init",
+        "sync": "python:commercial.sync"
+      },
+      "properties": {
+        "from": {
+          "type": "object",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": null,
+          "references": [
+            "office"
+          ]
+        },
+        "to": {
+          "type": "object",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": null,
+          "references": [
+            "office"
+          ]
+        },
+        "ua": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0.0",
+          "description": null
+        }
+      }
+    },
+    "ceus": {
+      "parent": null,
+      "python": "commercial.ceus.Ceus",
+      "summary": "a commercial building load from CEUS end-use loadshapes",
+      "passconfig": [
+        "PRETOPDOWN",
+        "BOTTOMUP",
+        "AUTOLOCK",
+        "OBSERVER"
+      ],
+      "trl": 9,
+      "events": {
+        "init": "python:commercial.init",
+        "presync": "python:commercial.presync",
+        "sync": "python:commercial.sync"
+      },
+      "properties": {
+        "floor_area": {
+          "type": "double",
+          "unit": "sf",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": "0.0",
+          "description": "building floor area"
+        },
+        "filename": {
+          "type": "method",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": null,
+          "description": "CEUS data file"
+        },
+        "composition": {
+          "type": "method",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "REQUIRED"
+          ],
+          "default": null,
+          "description": "load composition specification"
+        },
+        "total_real_power": {
+          "type": "double",
+          "unit": "W",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "total real power"
+        },
+        "total_reactive_power": {
+          "type": "double",
+          "unit": "W",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0.0",
+          "description": "total reactive power"
+        },
+        "total_power_A": {
+          "type": "complex",
+          "unit": "W",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0+0i",
+          "description": "total complex power on phase A"
+        },
+        "total_power_B": {
+          "type": "complex",
+          "unit": "W",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0+0i",
+          "description": "total complex power on phase B"
+        },
+        "total_power_C": {
+          "type": "complex",
+          "unit": "W",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0+0i",
+          "description": "total complex power on phase C"
+        },
+        "weather": {
+          "type": "object",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": "weather object for temperature and solar gain",
+          "references": []
+        },
+        "tariff": {
+          "type": "object",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": "tariff object for energy price sensitivity",
+          "references": []
+        }
+      }
+    },
+    "parking": {
+      "parent": null,
+      "python": "commercial.parking.Parking",
+      "summary": "a parking structure with lighting, ventilation, and EV chargers",
+      "passconfig": [
+        "AUTOLOCK"
+      ],
+      "trl": 9,
+      "events": {
+        "init": "python:commercial.init",
+        "precommit": "python:commercial.precommit"
+      },
+      "properties": {
+        "weather": {
+          "type": "object",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": "weather object for lighting data",
+          "references": [
+            "climate:climate"
+          ]
+        },
+        "lighting_nightonly": {
+          "type": "bool",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "TRUE",
+          "description": "lighting is used only at night (requires weather)"
+        },
+        "lighting_capacity": {
+          "type": "complex",
+          "unit": "VA",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0 VA",
+          "description": "installed capacity for lighting"
+        },
+        "charger_installed": {
+          "type": "int16",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "number of chargers installed"
+        },
+        "charger_active": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": "number of chargers active"
+        },
+        "charger_unit_power": {
+          "type": "complex",
+          "unit": "VA",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0 VA",
+          "description": "power demand for a single charger"
+        },
+        "lighting_power": {
+          "type": "complex",
+          "unit": "VA",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0 VA",
+          "description": "power demand for lighting"
+        },
+        "ventilation_power": {
+          "type": "complex",
+          "unit": "VA",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0 VA",
+          "description": "power demand for ventilation"
+        },
+        "charger_power": {
+          "type": "complex",
+          "unit": "VA",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0 VA",
+          "description": "power demand for active chargers"
+        },
+        "total_power": {
+          "type": "complex",
+          "unit": "VA",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0 VA",
+          "description": "power total demand for parking structure"
+        }
+      }
+    }
+  }
+}
