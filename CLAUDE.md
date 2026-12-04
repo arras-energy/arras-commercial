@@ -74,8 +74,8 @@ python3.12 -m venv .venv && . .venv/bin/activate
 pip install --upgrade pip && pip install -e . pytest pytest-cov
 pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
     "arras-climate @ git+https://github.com/arras-energy/arras-climate" \
-    "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
     "arras-tape @ git+https://github.com/arras-energy/arras-tape"
+pip install "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow"
 pytest --cov
 python3 src/commercial/_validate/validate_reference.py
 python3 .github/check_manifest.py

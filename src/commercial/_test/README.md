@@ -8,8 +8,8 @@ From the repository root:
 	pip install -e . pytest pytest-cov
 	pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
 	    "arras-climate @ git+https://github.com/arras-energy/arras-climate" \
-	    "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
 	    "arras-tape @ git+https://github.com/arras-energy/arras-tape"
+	pip install "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow"
 	pytest --cov
 
 The package must be installed (editable or not), because `Model` finds the
@@ -17,7 +17,9 @@ module through the `arras.modules` entry point in `pyproject.toml`. The
 ported autotests load `module assert;`, `module climate;`, `module
 powerflow;`, and `module tape;`, so `arras-assert`, `arras-climate`,
 `arras-powerflow`, and `arras-tape` are test dependencies (decision 1.3);
-`--no-deps` keeps the installed `arras`. The tests use no network and no
+`--no-deps` keeps the installed `arras`, and `arras-powerflow` is installed
+with its dependencies (`numpy`, `scipy`, `arras-pypower`), which `arras` no
+longer provides (arras-energy/arras#131). The tests use no network and no
 credentials (the repository `conftest.py` turns `arras` module installs
 off), and finish in about two minutes (most of it the year-long parking
 autotest, which the validation runs again).

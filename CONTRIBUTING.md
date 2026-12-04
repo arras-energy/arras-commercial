@@ -74,8 +74,8 @@ taking it.
        # the ported autotests load the assert, climate, powerflow, and tape modules
        pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
            "arras-climate @ git+https://github.com/arras-energy/arras-climate" \
-           "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
            "arras-tape @ git+https://github.com/arras-energy/arras-tape"
+       pip install "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow"
 
 3. Make your changes. Follow the conventions in [CLAUDE.md](CLAUDE.md) and
    the decisions in [DESIGN.md](DESIGN.md); match the existing code style and
