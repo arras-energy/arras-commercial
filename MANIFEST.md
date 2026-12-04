@@ -70,7 +70,7 @@ adds, moves, or deletes a file.
 | `CONTRIBUTING.md` | contributor guide | approved-issue rule |
 | `TODO.md` | roadmap | |
 | `pyproject.toml` | packaging, entry point, pytest and coverage settings | version here |
-| `requirements.txt` | dependencies (`arras` from GitHub) | |
+| `requirements.txt` | dependencies (`arras`, `arras-climate`, and `arras-powerflow` from GitHub) | |
 | `Makefile` | `make docs`, `make test`, `make manifest`, `make datamodel` | |
 | `conftest.py` | turns `arras` module installs off in tests | |
 | `LICENSE` | MIT | |
